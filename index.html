@@ -12,10 +12,10 @@ header{background:var(--wine);color:#f7f1ff;padding:48px 20px 40px;text-align:ce
 h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
 h1{font-size:clamp(36px,8vw,56px)}h1 em{color:#d9c2f7}
 header p{max-width:560px;margin:14px auto 28px;color:#ece0fb}
-.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px;margin:0 auto}
-.ph{aspect-ratio:4/5;border-radius:18px;background:#7a45aa;border:2px dashed #d9c2f7;display:grid;place-items:center;color:#ece0fb;font-size:13px;padding:8px;text-align:center}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px;margin:0 auto 14px}
+.ph{aspect-ratio:4/5;border-radius:18px;background:#7a45aa;border:2px solid #d9c2f7;display:grid;place-items:center;color:#ece0fb;font-size:13px;padding:8px;text-align:center}
 .ph img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-.ph:nth-child(2){transform:translateY(-14px)}
+.ph:nth-child(even){transform:translateY(14px)}
 main{max-width:720px;margin:0 auto;padding:36px 18px 20px}
 h2{font-size:clamp(28px,5vw,38px);margin-bottom:22px;color:var(--wine)}
 :root[data-theme=dark] h2{color:#d9c2f7}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#d9c2f7}}
@@ -31,7 +31,7 @@ footer{text-align:center;padding:24px 16px 48px;color:var(--soft);font-size:15px
 <header>
 <h1>Happy birthday, <em>Nirel</em></h1>
 <p>Today is all about you. Here is your day, one sweet stop at a time. Just follow along.</p>
-<div class="hero"><div class="ph">Photo of us 1</div><div class="ph">Photo of us 2</div><div class="ph">Photo of us 3</div></div>
+<div class="hero"><div class="ph"><img src="photos/us1.jpg" alt="Nirel"></div><div class="ph"><img src="photos/us2.jpg" alt="Nirel and Matthew"></div><div class="ph"><img src="photos/us3.jpg" alt="Nirel and Matthew"></div><div class="ph"><img src="photos/us4.jpg" alt="Nirel"></div></div>
 </header>
 <main>
 <h2>Your birthday plan</h2>
