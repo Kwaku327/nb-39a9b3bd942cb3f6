@@ -85,7 +85,7 @@ let n=0;
 scenes.forEach((s,i)=>{
  const sc=document.createElement('section');sc.className='scene'+(s.cover?' cover':'');
  const box=document.createElement('div');box.className='inner';
- if(s.cover){box.innerHTML='<div class="heart r r1">&#9829;</div><h1 class="r r2">Happy birthday, <em>Nirel</em></h1><p class="r r3">I planned your whole day, one sweet stop at a time. Tap through to see what\'s waiting for you.</p>';const nt=note(s.k,'r4');if(nt)box.append(nt)}
+ if(s.cover){box.innerHTML='<div class="heart r r1">&#9829;</div><h1 class="r r2">Happy birthday, <em>Nirel</em></h1><p class="r r3">I planned our evening together and I hope you love it💙 Tap through to see what\'s waiting for you.</p>';const nt=note(s.k,'r4');if(nt)box.append(nt)}
  else if(s.finale){box.innerHTML='<div class="step r r1">And that\'s your day</div><h2 class="r r1">Happy birthday, my love</h2><div class="grid">'+["us1","us2","us3","us4"].map(p=>`<div class="g"><img src="photos/${p}.jpg" alt=""></div>`).join('')+'</div>';const nt=note(s.k,'r5');if(nt)box.append(nt);const f=document.createElement('p');f.className='d r r5';f.style.marginTop='18px';f.style.fontSize='14px';f.textContent='Sunday, December 13 · Made with love by Matthew';box.append(f)}
  else{n++;box.innerHTML=`<div class="step r r1">Stop ${n} of ${stops}</div><div class="time r r1">${s.time}</div><h2 class="r r2">${s.title}</h2><p class="d r r2">${s.d}</p>`+(s.img?`<div class="ph${s.wide?' wide':''}"><img src="${s.img}" alt="${s.alt}"></div>`:`<div class="ic">${icons[s.icon]}</div>`);const nt=note(s.k,'r4');if(nt)box.append(nt)}
  sc.append(box);stage.append(sc);dots.append(document.createElement('i'));
