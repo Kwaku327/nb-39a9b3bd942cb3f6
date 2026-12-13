@@ -1,54 +1,106 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Happy birthday, Nirel</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f8f4fd,#140b1f);--ink:light-dark(#21132f,#f1e9fb);--wine:#5b2a86;--blush:light-dark(#e6d8f5,#3a1f55);--gold:light-dark(#7d4cc4,#c6a5f2);--soft:light-dark(#5e4475,#d2bdee)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--wine:#4b1f73;--deep:#2a0f45;--lilac:#d9c2f7;--soft:#ece0fb;--gold:#c6a5f2;--card:#f8f4fd;--ink:#21132f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--wine);color:#f7f1ff;padding:48px 20px 40px;text-align:center}
-h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
-h1{font-size:clamp(36px,8vw,56px)}h1 em{color:#d9c2f7}
-header p{max-width:560px;margin:14px auto 28px;color:#ece0fb}
-.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:520px;margin:0 auto 14px}
-.ph{aspect-ratio:4/5;border-radius:18px;background:#7a45aa;border:2px solid #d9c2f7;display:grid;place-items:center;color:#ece0fb;font-size:13px;padding:8px;text-align:center}
-.ph img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-.ph:nth-child(even){transform:translateY(14px)}
-main{max-width:720px;margin:0 auto;padding:36px 18px 20px}
-h2{font-size:clamp(28px,5vw,38px);margin-bottom:22px;color:var(--wine)}
-:root[data-theme=dark] h2{color:#d9c2f7}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#d9c2f7}}
-ol{list-style:none;margin:0;padding:0;border-left:3px solid var(--gold);margin-left:10px}
-li{position:relative;padding:0 0 26px 26px}
-li::before{content:"";position:absolute;left:-11px;top:6px;width:19px;height:19px;border-radius:50%;background:var(--wine);border:3px solid var(--gold)}
-.t{font-weight:700;color:var(--gold);font-size:15px}
-.n{font-family:"Playfair Display",Georgia,serif;font-size:23px;margin:2px 0 4px}
-.d{color:var(--soft);margin:0}
-.note{background:var(--blush);border-radius:18px;padding:22px;margin:16px 0 40px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:20px}
-footer{text-align:center;padding:24px 16px 48px;color:var(--soft);font-size:15px}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#6b3399 0%,var(--wine) 45%,var(--deep) 100%);color:var(--soft);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0;font-weight:600}
+.dots{position:fixed;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:5;transition:opacity .4s}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(217,194,247,.3);transition:all .35s}
+.dots i.on{background:var(--lilac);width:22px;border-radius:5px}
+.dots i.seen{background:rgba(217,194,247,.7)}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 22px calc(96px + env(safe-area-inset-bottom));text-align:center;opacity:0;pointer-events:none;transform:translateX(40px);transition:opacity .5s ease,transform .5s ease;overflow-y:auto}
+.scene.back{transform:translateX(-40px)}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+.inner{width:100%;max-width:440px;margin:auto 0}
+.r{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.on .r{opacity:1;transform:none}
+.on .r1{transition-delay:.15s}.on .r2{transition-delay:.45s}.on .r3{transition-delay:.9s}.on .r4{transition-delay:1.5s}.on .r5{transition-delay:2s}
+.step{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.time{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:22px;color:var(--lilac);margin-top:4px}
+h2{font-size:clamp(28px,7.5vw,38px);color:#fff;margin:6px 0 10px}
+.d{margin:0 auto;max-width:380px;color:var(--soft)}
+.ph{margin:22px auto 0;width:min(78vw,300px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:3px solid var(--lilac);box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;transform:scale(.86) rotate(-3deg);transition:opacity .9s ease .9s,transform 1.1s cubic-bezier(.2,.9,.3,1.2) .9s}
+.on .ph{opacity:1;transform:rotate(-2deg)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.wide{aspect-ratio:4/3;width:min(84vw,340px)}
+.ic{margin:22px auto 0;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:rgba(217,194,247,.14);border:2px solid rgba(217,194,247,.5);opacity:0;transform:scale(.6);transition:opacity .8s ease .9s,transform 1s cubic-bezier(.2,.9,.3,1.3) .9s}
+.on .ic{opacity:1;transform:none}
+.ic svg{width:60px;height:60px;stroke:var(--lilac);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.note{margin:22px auto 0;max-width:400px;background:var(--card);color:var(--ink);border-radius:18px;padding:16px 20px;text-align:left;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative}
+.note::before{content:"From Matthew";display:block;font:700 11px/1 "Nunito Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7d4cc4;margin-bottom:8px;font-style:normal}
+.note.empty{background:transparent;border:2px dashed var(--lilac);color:var(--lilac);box-shadow:none}
+.note.empty::before{color:var(--lilac)}
+.cover h1{font-size:clamp(42px,12vw,64px);color:#fff}
+.cover h1 em{color:var(--lilac);display:block}
+.cover p{color:var(--soft);margin:18px auto 0;max-width:320px}
+.heart{font-size:42px;color:var(--lilac);margin-bottom:10px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:320px;margin:20px auto 0}
+.grid .g{aspect-ratio:1;border-radius:16px;overflow:hidden;border:2px solid var(--lilac);opacity:0;transform:scale(.7)}
+.grid .g img{width:100%;height:100%;object-fit:cover;display:block}
+.on .grid .g{animation:pop .8s cubic-bezier(.2,.9,.3,1.3) forwards}
+.on .grid .g:nth-child(1){animation-delay:.6s}.on .grid .g:nth-child(2){animation-delay:1.1s}.on .grid .g:nth-child(3){animation-delay:1.6s}.on .grid .g:nth-child(4){animation-delay:2.1s}
+@keyframes pop{to{opacity:1;transform:none}}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;z-index:5;background:linear-gradient(transparent,rgba(42,15,69,.92) 40%)}
+button{font:700 16px "Nunito Sans",sans-serif;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;transition:transform .15s,opacity .3s}
+button:active{transform:scale(.96)}
+.next{background:var(--lilac);color:var(--deep);min-width:190px}
+.prev{background:rgba(217,194,247,.16);color:var(--lilac)}
+.prev[hidden]{display:none}
+.hint{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:rgba(236,224,251,.55);z-index:5}
+@media(prefers-reduced-motion:reduce){*,*::before{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}.grid .g{opacity:1;transform:none}}
 </style></head><body>
-<header>
-<h1>Happy birthday, <em>Nirel</em></h1>
-<p>Today is all about you. Here is your day, one sweet stop at a time. Just follow along.</p>
-<div class="hero"><div class="ph"><img src="photos/us1.jpg" alt="Nirel"></div><div class="ph"><img src="photos/us2.jpg" alt="Nirel and Matthew"></div><div class="ph"><img src="photos/us3.jpg" alt="Nirel and Matthew"></div><div class="ph"><img src="photos/us4.jpg" alt="Nirel"></div></div>
-</header>
-<main>
-<h2>Your birthday plan</h2>
-<ol id="plan"></ol>
-<div class="note">Every year with you is my favorite year. Happy birthday, my love.</div>
-</main>
-<footer>Sunday, December 13 · Loudoun, Virginia · Made with love by Matthew</footer>
+<div class="dots" id="dots"></div>
+<div id="stage"></div>
+<div class="hint" id="hint">Tap the button or swipe</div>
+<nav class="nav"><button class="prev" id="prev" hidden>Back</button><button class="next" id="next">Begin your day</button></nav>
+<script src="notes.js"></script>
 <script>{
-const stops=[
-["2:00 PM","Nails at Glaze Nail Spa","A fresh manicure to start the day. Pick any color you love."],
-["2:45 PM","Paint and sip at Muse Paintbar","Grab a glass of wine and settle in. We paint The Grinch together from 3 to 5."],
-["5:15 PM","Couple's massage at Healing Harmony","An hour side by side, just the two of us, to melt into the evening."],
-["6:15 PM","A little surprise","Flowers on the way to dinner, because you deserve them."],
-["6:30 PM","Dinner at Smile Thai","Thai food in Chantilly. Order whatever you're craving."],
-["7:30 PM","Sushi cake from Passion Fin","Yes, a cake made of sushi. Salmon, spicy crab and avocado."],
-["8:00 PM","Home, cake and Black Clover","Blankets on, cake out, and Black Clover until the night is over."]
+const N=window.NOTES||{};
+const preview=/[?&]preview/.test(location.search);
+const icons={
+ paint:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>',
+ flowers:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="2"/><path d="M12 6a2.5 2.5 0 1 1 2-4 2.5 2.5 0 1 1 2 4 2.5 2.5 0 1 1-2 4 2.5 2.5 0 1 1-4 0 2.5 2.5 0 1 1-2-4 2.5 2.5 0 1 1 2-4 2.5 2.5 0 1 1 2 4"/><path d="M12 10v12M12 16c-2-2-4-2-6-1M12 18c2-2 4-2 6-1"/></svg>',
+ cake:'<svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M5 17c2 1 3-1 4.7 0s3 1 4.6 0 2.7-1 4.7 0"/><path d="M12 14v-3M8 14v-3M16 14v-3"/><path d="M12 8c.8 0 1.2-1.2 0-3-1.2 1.8-.8 3 0 3Z"/></svg>'
+};
+const scenes=[
+ {k:"start",cover:1},
+ {k:"nails",time:"2:00 PM",title:"Nails at Glaze Nail Spa",d:"A fresh manicure to start the day. Pick any color you love.",img:"photos/us1.jpg",alt:"Nirel"},
+ {k:"paint",time:"2:45 PM",title:"Paint and sip at Muse Paintbar",d:"Grab a glass of wine and settle in. We paint The Grinch together from 3 to 5.",icon:"paint"},
+ {k:"massage",time:"5:15 PM",title:"Couple's massage at Healing Harmony",d:"An hour side by side, just the two of us, to melt into the evening.",img:"photos/us3.jpg",alt:"Nirel and Matthew",wide:1},
+ {k:"flowers",time:"6:15 PM",title:"A little surprise",d:"Flowers on the way to dinner, because you deserve them.",icon:"flowers"},
+ {k:"dinner",time:"6:30 PM",title:"Dinner at Smile Thai",d:"Thai food in Chantilly. Order whatever you're craving.",img:"photos/us2.jpg",alt:"Nirel and Matthew"},
+ {k:"cake",time:"7:30 PM",title:"Sushi cake from Passion Fin",d:"Yes, a cake made of sushi. Salmon, spicy crab and avocado.",icon:"cake"},
+ {k:"home",time:"8:00 PM",title:"Home, cake and Black Clover",d:"Blankets on, cake out, and Black Clover until the night is over.",img:"photos/us4.jpg",alt:"Nirel"},
+ {k:"finale",finale:1}
 ];
-document.getElementById('plan').innerHTML=stops.map(s=>`<li><div class="t">${s[0]}</div><div class="n">${s[1]}</div><p class="d">${s[2]}</p></li>`).join('');
+const stops=scenes.filter(s=>s.time).length;
+const stage=document.getElementById('stage'),dots=document.getElementById('dots');
+function note(k,cls){const t=(N[k]||"").trim();if(!t&&!preview)return null;const el=document.createElement('div');el.className='note r '+cls+(t?'':' empty');el.textContent=t||'Your 2-3 sentences for this part go here.';return el}
+let n=0;
+scenes.forEach((s,i)=>{
+ const sc=document.createElement('section');sc.className='scene'+(s.cover?' cover':'');
+ const box=document.createElement('div');box.className='inner';
+ if(s.cover){box.innerHTML='<div class="heart r r1">&#9829;</div><h1 class="r r2">Happy birthday, <em>Nirel</em></h1><p class="r r3">I planned your whole day, one sweet stop at a time. Tap through to see what\'s waiting for you.</p>';const nt=note(s.k,'r4');if(nt)box.append(nt)}
+ else if(s.finale){box.innerHTML='<div class="step r r1">And that\'s your day</div><h2 class="r r1">Happy birthday, my love</h2><div class="grid">'+["us1","us2","us3","us4"].map(p=>`<div class="g"><img src="photos/${p}.jpg" alt=""></div>`).join('')+'</div>';const nt=note(s.k,'r5');if(nt)box.append(nt);const f=document.createElement('p');f.className='d r r5';f.style.marginTop='18px';f.style.fontSize='14px';f.textContent='Sunday, December 13 · Made with love by Matthew';box.append(f)}
+ else{n++;box.innerHTML=`<div class="step r r1">Stop ${n} of ${stops}</div><div class="time r r1">${s.time}</div><h2 class="r r2">${s.title}</h2><p class="d r r2">${s.d}</p>`+(s.img?`<div class="ph${s.wide?' wide':''}"><img src="${s.img}" alt="${s.alt}"></div>`:`<div class="ic">${icons[s.icon]}</div>`);const nt=note(s.k,'r4');if(nt)box.append(nt)}
+ sc.append(box);stage.append(sc);dots.append(document.createElement('i'));
+});
+const sc=[...stage.children],dt=[...dots.children],next=document.getElementById('next'),prev=document.getElementById('prev'),hint=document.getElementById('hint');
+let cur=-1;
+function go(i){if(i<0||i>=sc.length||i===cur)return;const fwd=i>cur;sc.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('back',j!==i&&(fwd?j<i:j<i))});sc[i].scrollTop=0;cur=i;
+ dt.forEach((d,j)=>{d.className=j===i?'on':j<i?'seen':''});dots.style.opacity=i===0?0:1;
+ prev.hidden=i===0;next.textContent=i===0?'Begin your day':i===sc.length-1?'Start again':i===sc.length-2?'One last thing':'Next stop';
+ if(i>1)hint.style.display='none'}
+next.onclick=()=>go(cur===sc.length-1?0:cur+1);prev.onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()});
+let x0=null,y0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?(cur<sc.length-1&&go(cur+1)):go(cur-1)}x0=null},{passive:true});
+go(0);
 }</script>
 </body></html>
